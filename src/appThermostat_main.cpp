@@ -15,10 +15,10 @@
 
 #include <cassert>
 
-// #define TEST_CHAUDIERE
+#define TEST_CHAUDIERE
 // #define TEST_DUMMY_CAPTEUR_TEMP
 // #define TEST_NETWORK_CAPTEUR_TEMP
-#define APPLICATION
+// #define APPLICATION
 
 //----------------------------------------------------------------------------
 //--------------------- Unit test : Chaudiere	------------------------------
