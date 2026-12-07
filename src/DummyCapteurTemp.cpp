@@ -10,27 +10,17 @@
 
 float DummyCapteurTemp::getTemp() const noexcept {
 
-    float temp{0};
-
     std::random_device rdev{};
     this->generator.seed(rdev());
 
-    std::uniform_int_distribution<int16_t> distrib{
-        this->getTmin(), this->getTmax()}; /** Construction du "vrai générateur" de nombres aléatoires pour des entiers
-                                              entre Tmin et Tmax */
-
-    int16_t rndValue{0};
-    uint16_t Ecart{0};
-
-    do {
-        rndValue = distrib(this->generator);
-        Ecart = std::abs(rndValue - this->getprevTemp());
-    } while (Ecart > this->getDeltaMax());
+    int16_t StartRndValue = ((this->getprevTemp() - this->getDeltaMax()) < this->getTmin()) ? this->getTmin() : (this->getprevTemp() - this->getDeltaMax());
+    int16_t EndRndValue = ((this->getprevTemp() + this->getDeltaMax()) > this->getTmax()) ? this->getTmax() : (this->getprevTemp() + this->getDeltaMax());
+    
+    std::uniform_int_distribution<int16_t> distrib{StartRndValue, EndRndValue};
+    int16_t rndValue{distrib(this->generator)};
 
     this->setprevTemp(rndValue);
-    temp = static_cast<float>(rndValue) / 10.0;
-
-    return temp;
+    return  static_cast<float>(rndValue) / 10.0;
 }
 
 //----------------------------------------------------------------------------

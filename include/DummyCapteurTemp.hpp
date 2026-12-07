@@ -16,7 +16,7 @@
 
 constexpr int16_t defaultTmin{-200};      /**<	Default min temperature - in 1/10°C			*/
 constexpr int16_t defaultTmax{+700};      /**<	Default max temperature - in 1/10°C			*/
-constexpr uint16_t defaultDeltaMax{40};   /**<	Default max Delta temparature - in 1/10°C	*/
+constexpr uint16_t defaultDeltaMax{20};   /**<	Default max Delta temparature - in 1/10°C	*/
 constexpr int16_t defaultStartTemp{+200}; /**<	Default start temperature - in 1/10°C			*/
 
 class DummyCapteurTemp : public CapteurTemp {
